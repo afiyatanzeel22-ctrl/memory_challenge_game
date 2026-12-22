@@ -41,5 +41,4 @@ memory-challenge-game/
 - This is a front-end project; the best score is local to each browser and is not a shared online leaderboard.
 - The Google Fonts import requires an internet connection; system fonts will be used if unavailable.
 
-## License
-MIT
+
