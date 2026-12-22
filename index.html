@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fun brain-training game with card matching, colour sequences and number memory challenges.">
+  <title>MindBloom | Memory Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MindBloom home"><span class="brand-mark">✦</span> MindBloom</a>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">☾</button>
+        <span class="best-pill">🏆 Best: <strong id="bestScore">0</strong></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="hero">
+          <div class="eyebrow">YOUR DAILY BRAIN WORKOUT</div>
+          <h1>Make your mind<br><span>blossom.</span></h1>
+          <p class="hero-copy">A little play, a sharper mind. Challenge your memory with three fun mini-games.</p>
+          <div class="hero-stats">
+            <div><strong>03</strong><small>Game modes</small></div>
+            <div><strong>∞</strong><small>Ways to improve</small></div>
+            <div><strong>05 min</strong><small>Daily practice</small></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">CHOOSE YOUR CHALLENGE</span><h2>Pick a game</h2></div>
+          <span class="soft-label">Train at your own pace</span>
+        </div>
+
+        <div class="game-grid">
+          <button class="game-card card-match" data-mode="cards">
+            <span class="game-icon">🧩</span><span class="card-tag">01 / MATCH</span>
+            <h3>Memory Match</h3><p>Flip the cards and find every matching pair.</p>
+            <span class="play-link">Play now <b>↗</b></span>
+          </button>
+          <button class="game-card card-sequence" data-mode="sequence">
+            <span class="game-icon">🎨</span><span class="card-tag">02 / RECALL</span>
+            <h3>Colour Sequence</h3><p>Watch the lights, then repeat the pattern.</p>
+            <span class="play-link">Play now <b>↗</b></span>
+          </button>
+          <button class="game-card card-number" data-mode="numbers">
+            <span class="game-icon">🔢</span><span class="card-tag">03 / REMEMBER</span>
+            <h3>Number Recall</h3><p>Memorise the number before it disappears.</p>
+            <span class="play-link">Play now <b>↗</b></span>
+          </button>
+        </div>
+        <div class="tip"><span>💡</span><p><strong>Mindful tip:</strong> Start with a comfortable level and try to beat your personal best each day.</p></div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <button id="backBtn" class="back-btn">← All games</button>
+        <div class="game-header">
+          <div><span id="modeEyebrow" class="eyebrow">MEMORY GAME</span><h2 id="gameTitle">Memory Match</h2><p id="gameSubtitle">Find all matching pairs.</p></div>
+          <div class="game-stats">
+            <div><small>SCORE</small><strong id="score">0</strong></div>
+            <div><small>TIME</small><strong id="timer">00:00</strong></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="level-control">Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <button id="restartBtn" class="secondary-btn">↻ Restart</button>
+        </div>
+
+        <div id="cardsPanel" class="play-panel">
+          <div class="instruction"><span>✦</span> Turn over two cards and find the matching pair.</div>
+          <div id="cardGrid" class="card-grid"></div>
+          <div class="progress-row"><span id="pairsText">0 of 8 pairs found</span><span id="movesText">Moves: 0</span></div>
+        </div>
+
+        <div id="sequencePanel" class="play-panel hidden">
+          <div class="instruction" id="sequenceInstruction">Press Start, watch the sequence, then repeat it.</div>
+          <div id="sequenceGrid" class="sequence-grid">
+            <button class="colour-tile tile-pink" data-colour="0" aria-label="Pink"></button>
+            <button class="colour-tile tile-blue" data-colour="1" aria-label="Blue"></button>
+            <button class="colour-tile tile-yellow" data-colour="2" aria-label="Yellow"></button>
+            <button class="colour-tile tile-green" data-colour="3" aria-label="Green"></button>
+          </div>
+          <div class="sequence-footer"><span id="roundText">Round: 0</span><button id="sequenceStart" class="primary-btn">Start sequence</button></div>
+        </div>
+
+        <div id="numbersPanel" class="play-panel hidden">
+          <div class="instruction" id="numberInstruction">Press Start and memorise the number shown.</div>
+          <div id="numberDisplay" class="number-display">Ready?</div>
+          <div class="number-entry"><input id="numberInput" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter the number" aria-label="Enter remembered number"><button id="numberSubmit" class="primary-btn">Check</button></div>
+          <div class="sequence-footer"><span id="numberRound">Round: 0</span><button id="numberStart" class="primary-btn">Start challenge</button></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen">
+        <div class="result-icon">🌟</div>
+        <span class="eyebrow">CHALLENGE COMPLETE</span>
+        <h2 id="resultTitle">Brilliant work!</h2>
+        <p id="resultMessage">You completed the challenge.</p>
+        <div class="result-box">
+          <div><small>YOUR SCORE</small><strong id="finalScore">0</strong></div>
+          <div><small>TIME TAKEN</small><strong id="finalTime">00:00</strong></div>
+          <div><small>PERSONAL BEST</small><strong id="finalBest">0</strong></div>
+        </div>
+        <button id="playAgainBtn" class="primary-btn">Play again</button>
+        <button id="homeBtn" class="text-btn">Back to home</button>
+      </section>
+    </main>
+    <footer>Made for curious minds <span>✦</span> MindBloom Memory Challenge</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
